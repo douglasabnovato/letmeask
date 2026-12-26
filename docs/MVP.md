@@ -48,6 +48,7 @@ Moderação antes de publicar (#15), pergunta anônima (#16), histórico entre e
 
 ## Histórico
 
+- 25/12/2026, 21h40: correções compatíveis no `package-lock.json` e cartão de compartilhamento, só na branch de trabalho. Os 9 alertas abertos só fecham quando isso chegar à `main`; até lá, o critério 9 segue Parcial.
 - 21/12/2026: 9 alertas abertos do Dependabot sem decisão (8 de produção e 1 de desenvolvimento; 2 críticos). Critério 9: Atende → Parcial. Resumo: 10 → 9 de 10; Finalizado: sim → não.
 - 11/12/2026: critério 8 passa a citar o run 44527097908 da `main` (PR #32, 19/11/2026, job `e2e` com 3 passed) no lugar do run do PR #31; a #26 foi fechada em 19/11/2026. Situação e resumo sem mudança.
 
