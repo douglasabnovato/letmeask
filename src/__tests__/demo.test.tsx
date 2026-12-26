@@ -110,6 +110,15 @@ describe("demonstração", () => {
     expect(window.location.pathname).toBe("/");
   });
 
+  it.each(["__proto__", "constructor", "prototype", "toString"])("o endereço %s não acha sala nem altera o navegador", async (key) => {
+    const path = `rooms/${key}`;
+    expect((await demoDatabase.ref(path).get()).exists()).toBe(false);
+    if (key !== "toString") await expect(demoDatabase.ref(`${path}/questions`).push({ content: "x" })).rejects.toThrow("Caminho inválido");
+    else await demoDatabase.ref(`${path}/questions`).push({ content: "x" });
+    expect(({} as Record<string, unknown>).questions).toBeUndefined();
+    expect((Object.prototype.toString as unknown as Record<string, unknown>).questions).toBeUndefined();
+  });
+
   it("com o armazenamento bloqueado, a demonstração funciona na mesma janela", async () => {
     const blocked = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => { throw new Error("bloqueado"); });
     try {

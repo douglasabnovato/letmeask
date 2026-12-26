@@ -66,15 +66,22 @@ function withDates(value: unknown): unknown {
   return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, withDates(v)]));
 }
 
+/* Só o que foi gravado no próprio objeto conta: "__proto__" ou "constructor" no endereço não acham nada */
+const ownValue = (node: unknown, key: string): unknown =>
+  node !== null && typeof node === "object" && Object.hasOwn(node, key) ? (node as Node)[key] : undefined;
+
 /* Lê o valor de um caminho como "rooms/abc/questions" */
-const valueAt = (path: string) => path.split("/").reduce<unknown>((node, key) => (node as Node | undefined)?.[key], readAll());
+const valueAt = (path: string) => path.split("/").reduce<unknown>(ownValue, readAll());
+
+const RESERVED = ["__proto__", "constructor", "prototype"];
 
 /* Grava (ou apaga, com undefined) o valor de um caminho */
 function setAt(path: string, value: unknown) {
   const data = readAll();
   const keys = path.split("/");
+  if (keys.some((key) => RESERVED.includes(key))) throw new Error("Caminho inválido na demonstração.");
   const last = keys.pop() as string;
-  const parent = keys.reduce<Node>((node, key) => (node[key] ??= {}) as Node, data);
+  const parent = keys.reduce<Node>((node, key) => (ownValue(node, key) ?? (node[key] = {})) as Node, data);
   if (value === undefined) delete parent[last];
   else parent[last] = withDates(value);
   writeAll(data);
