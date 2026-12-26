@@ -30,7 +30,7 @@
 ## 🌐 Publicação
 
 - Conferido em 16/11/2026 com `curl`: https://letmeask-aulas.web.app responde 200, mas com uma build antiga (do Create React App, anterior à versão 2.0). Para ver a versão atual, rode localmente (seção "Como executar"). Publicar a atual: #12.
-- Hospedagem preparada: GitHub Pages pelo workflow `.github/workflows/pages.yml`, parado até o responsável criar as Variables e ligar o Pages (#17). Alternativa: Firebase Hosting com `npm run deploy`. Backend: Firebase (Authentication e Realtime Database, plano gratuito Spark).
+- Hospedagem preparada: GitHub Pages pelo workflow `.github/workflows/pages.yml`, parado até o responsável criar as Variables e ligar o Pages (#17). Alternativa: Firebase Hosting, na Etapa 5 de `docs/DEPLOY.md`. Backend: Firebase (Authentication e Realtime Database, plano gratuito Spark).
 - Passo a passo, incluindo a publicação das regras do banco: [docs/DEPLOY.md](docs/DEPLOY.md)
 
 ## 💻 Projeto 
@@ -186,7 +186,7 @@ No [Firebase](https://firebase.google.com/): crie o projeto, ative **Authenticat
 | `npm run typecheck:e2e` | Typecheck dos testes de ponta a ponta |
 | `npm run build` | Typecheck + build em `build/` (base `/`, para o Firebase Hosting) |
 | `npm run build:pages` | Build com base `/letmeask/` e `404.html` para o GitHub Pages (usado pelo `.github/workflows/pages.yml`, parado até a #17) |
-| `npm run deploy` | Alternativa: build + `firebase deploy` (Hosting e regras, plano gratuito Spark) |
+| `npm run deploy` | Não use sem ler a Etapa 5 de docs/DEPLOY.md: publica site e regras de uma vez |
 | `npx firebase-tools deploy --only database` | Publica só as regras do Realtime Database |
 
 ## 🔖 Layout 
