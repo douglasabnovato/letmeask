@@ -23,6 +23,8 @@
 
   p {
     color: #29292e;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
   }
 
   footer {
@@ -38,6 +40,7 @@
       img {
         width: 32px;
         height: 32px;
+        flex-shrink: 0;
         border-radius: 50%;
       }
 
@@ -45,6 +48,7 @@
         margin-left: 8px;
         color: #5e5e6b;
         font-size: 14px;
+        overflow-wrap: anywhere;
       }
     }
 

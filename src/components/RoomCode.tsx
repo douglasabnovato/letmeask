@@ -4,24 +4,24 @@ import copyImg from "../assets/images/copy.svg";
 import "../styles/room-code.scss";
 
 export function RoomCode({ code }: { code: string | undefined }) {
-  const [copied, setCopied] = useState(false);
+  const [notice, setNotice] = useState("");
 
   /* Copia o código para a área de transferência */
   async function copyRoomCodeToClipboard() {
     if (!code) return;
     try {
       await navigator.clipboard.writeText(code);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      setNotice("Código copiado!");
     } catch {
-      setCopied(false);
+      setNotice("Não deu para copiar");
     }
+    setTimeout(() => setNotice(""), 2000);
   }
 
   return (
     <button type="button" className="room-code" onClick={copyRoomCodeToClipboard} aria-label={`Copiar código da sala ${code}`}>
       <div><img src={copyImg} alt="" /></div>
-      <span aria-live="polite">{copied ? "Código copiado!" : `Sala #${code}`}</span>
+      <span aria-live="polite">{notice || `Sala #${code}`}</span>
     </button>
   );
 }

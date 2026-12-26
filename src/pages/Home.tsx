@@ -9,12 +9,13 @@ import googleIconImg from "../assets/images/google-icon.svg";
 import { database } from "../services/firebase";
 import { Button } from "../components/Button";
 import { useAuth } from "../hooks/useAuth";
+import { loginErrorMessage } from "../contexts/AuthContext";
 
 import "../styles/auth.scss";
 
 export function Home() {
   const navigate = useNavigate();
-  const { user, signInWithGoogle } = useAuth();
+  const { user, signInWithGoogle, signOut } = useAuth();
   const [roomCode, setRoomCode] = useState("");
   const [error, setError] = useState("");
 
@@ -24,8 +25,8 @@ export function Home() {
     try {
       if (!user) await signInWithGoogle();
       navigate("/rooms/new");
-    } catch {
-      setError("Não foi possível entrar com o Google. Tente novamente.");
+    } catch (e) {
+      setError(loginErrorMessage(e));
     }
   }
 
@@ -71,6 +72,7 @@ export function Home() {
             <img src={googleIconImg} alt="" />
             Crie sua sala com o Google
           </button>
+          {user && <p>Você entrou como {user.name}. <button type="button" className="link-button" onClick={() => signOut()}>Sair</button></p>}
           <div className="separator">ou entre em uma sala</div>
           <form onSubmit={handleJoinRoom} noValidate>
             <label htmlFor="room-code" className="sr-only">Código da sala</label>

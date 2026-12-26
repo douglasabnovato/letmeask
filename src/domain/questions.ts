@@ -20,6 +20,12 @@ export type QuestionType = {
   createdAt: number;
 };
 
+/* Formato do código da sala: fora dele, o Firebase lança erro (um ponto no fim do link, por exemplo) */
+export const isRoomCode = (code: string | undefined): code is string => /^[\w-]{1,40}$/.test(code ?? "");
+
+/* Dado fora do formato vira texto: um objeto no nome derrubaria a tela de todos */
+const asText = (value: unknown, fallback = "") => (typeof value === "string" ? value : fallback);
+
 export const MAX_QUESTION_LENGTH = 1000;
 export const MAX_ROOM_TITLE_LENGTH = 100;
 
@@ -27,8 +33,8 @@ export const MAX_ROOM_TITLE_LENGTH = 100;
 export function parseQuestions(raw: Record<string, FirebaseQuestion> | undefined | null, userId?: string): QuestionType[] {
   return Object.entries(raw ?? {}).map(([id, q]) => ({
     id,
-    content: q.content,
-    author: q.author,
+    content: asText(q.content),
+    author: { name: asText(q.author?.name, "Participante"), avatar: asText(q.author?.avatar) },
     isAnswered: Boolean(q.isAnswered),
     isHighlighted: Boolean(q.isHighlighted),
     createdAt: q.createdAt ?? 0,

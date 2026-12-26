@@ -15,16 +15,12 @@
 <p align="center">
   <img src="https://img.shields.io/static/v1?label=NLW&message=06&color=8257E5&labelColor=000000" alt="NLW Together 06" />
   
-  <img src="https://img.shields.io/github/stars/rocketseat-education/nlw-06-reactjs?label=stars&message=MIT&color=8257E5&labelColor=000000" alt="Stars">
-
   <img  src="https://img.shields.io/static/v1?label=license&message=MIT&color=8257E5&labelColor=000000" alt="License">   
 </p>
 
 <br>
 
 ## 🧠 O que aprendi
-
-> Proposta de 01/11/2026, escrita a partir do código e das dependências. Ajuste com a sua experiência.
 
 - Criar uma aplicação React em TypeScript com Vite.
 - Usar o Firebase como backend, com regras de segurança testadas (`tests/rules.test.ts`).
@@ -51,6 +47,8 @@ Esse projeto foi desenvolvido com as seguintes tecnologias:
 - [TypeScript](https://www.typescriptlang.org/)
 
 ## 🧪 Construindo o projeto
+
+Diário do curso (2021). As ferramentas de hoje estão em "Versão 2.0", mais abaixo.
 
 #### Liftoff 
 
@@ -115,8 +113,8 @@ Esse projeto foi desenvolvido com as seguintes tecnologias:
 
 #### Levar o projeto ao próximo nível
   
-- [ ] 1. responsividade
-- [ ] 2. acessibilidade
+- [x] 1. responsividade
+- [x] 2. acessibilidade
 - [ ] 3. modo dark / light
 - [ ] 4. variação de cores
 - [ ] 5. hospedar aplicação
@@ -159,7 +157,6 @@ Projeto de estudo (N1): 9 de 10 critérios aplicáveis atendidos. **Finalizado: 
 - #24 Ligar os alertas do Dependabot (ligados pelo responsável em 16/11/2026, com 0 alertas abertos; a issue fica para ele fechar).
 - #25 Migrar para a API modular do Firebase 13.
 - #15 Moderação de perguntas pelo dono da sala.
-- #16 Pergunta anônima em sala com moderação.
 
 **Onde está a documentação**
 - Estado e critérios: [docs/MVP.md](docs/MVP.md)

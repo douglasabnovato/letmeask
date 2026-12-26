@@ -7,13 +7,16 @@ type Props = { title: string; description: string; confirmLabel: string; onConfi
 export function ConfirmDialog({ title, description, confirmLabel, onConfirm, onCancel }: Props) {
   const cancelRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
+  /* Num ref: a função muda a cada pergunta que chega, e refazer o efeito tirava o foco do botão escolhido */
+  const cancelAction = useRef(onCancel);
+  cancelAction.current = onCancel;
 
   useEffect(() => {
     const opener = document.activeElement as HTMLElement | null;
     cancelRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        onCancel();
+        cancelAction.current();
         return;
       }
       if (e.key !== "Tab" || !dialogRef.current) return;
@@ -37,7 +40,7 @@ export function ConfirmDialog({ title, description, confirmLabel, onConfirm, onC
       document.removeEventListener("keydown", onKey);
       opener?.focus();
     };
-  }, [onCancel]);
+  }, []);
 
   return (
     <div className="dialog-overlay">

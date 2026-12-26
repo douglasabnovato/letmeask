@@ -71,10 +71,26 @@ describe("perguntas e curtidas", () => {
 
   it("curtida só em nome próprio e só o autor a remove", async () => {
     const bia = env.authenticatedContext("bia").database();
-    await assertSucceeds(bia.ref("rooms/r1/questions/q1/likes/l1").set({ authorId: "bia" }));
-    await assertFails(bia.ref("rooms/r1/questions/q1/likes/l2").set({ authorId: "ana" }));
-    await assertFails(env.authenticatedContext("ana").database().ref("rooms/r1/questions/q1/likes/l1").remove());
-    await assertSucceeds(bia.ref("rooms/r1/questions/q1/likes/l1").remove());
+    await assertSucceeds(bia.ref("rooms/r1/questions/q1/likes/bia").set({ authorId: "bia" }));
+    await assertFails(bia.ref("rooms/r1/questions/q1/likes/ana").set({ authorId: "ana" }));
+    /* Uma curtida por pessoa: a chave é o uid, então não dá para curtir de novo com outra chave */
+    await assertFails(bia.ref("rooms/r1/questions/q1/likes/outra").set({ authorId: "bia" }));
+    await assertFails(env.authenticatedContext("ana").database().ref("rooms/r1/questions/q1/likes/bia").remove());
+    await assertSucceeds(bia.ref("rooms/r1/questions/q1/likes/bia").remove());
+  });
+
+  it("pergunta não nasce destacada, respondida nem com curtidas", async () => {
+    const db = env.authenticatedContext("bia").database();
+    await assertFails(db.ref("rooms/r1/questions/q8").set({ ...question("bia"), isHighlighted: true }));
+    await assertFails(db.ref("rooms/r1/questions/q9").set({ ...question("bia"), isAnswered: true }));
+    await assertFails(db.ref("rooms/r1/questions/q10").set({ ...question("bia"), likes: { x: { authorId: "x" } } }));
+  });
+
+  it("autor só com nome e foto em texto (um objeto derrubava a tela de todos)", async () => {
+    const db = env.authenticatedContext("bia").database();
+    await assertFails(db.ref("rooms/r1/questions/q11").set({ ...question("bia"), author: { name: { a: 1 }, avatar: "" } }));
+    await assertFails(db.ref("rooms/r1/questions/q12").set({ ...question("bia"), author: { name: "B", avatar: "", extra: 1 } }));
+    await assertFails(db.ref("rooms/r1/questions/q13").set({ ...question("bia"), author: { name: "x".repeat(201), avatar: "" } }));
   });
 
   it("conteúdo vazio ou acima de 1000 caracteres é recusado", async () => {

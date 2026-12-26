@@ -1,6 +1,6 @@
 /* Sala do público: enviar pergunta (logado) e curtir perguntas em tempo real */
 import { FormEvent, useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 
 import logoImg from "../assets/images/logo.svg";
 import emptyImg from "../assets/images/empty-questions.svg";
@@ -9,6 +9,7 @@ import { Button } from "../components/Button";
 import { Question } from "../components/Question";
 import { RoomCode } from "../components/RoomCode";
 import { useAuth } from "../hooks/useAuth";
+import { loginErrorMessage } from "../contexts/AuthContext";
 import { useRoom } from "../hooks/useRoom";
 import { database, firebase } from "../services/firebase";
 import { MAX_QUESTION_LENGTH, questionCountLabel } from "../domain/questions";
@@ -17,17 +18,22 @@ import { NotFound } from "./NotFound";
 import "../styles/room.scss";
 
 export function Room() {
-  const { user, signInWithGoogle } = useAuth();
+  const { user, signInWithGoogle, signOut } = useAuth();
   const { id: roomId } = useParams();
   const [newQuestion, setNewQuestion] = useState("");
   const [status, setStatus] = useState({ kind: "", text: "" });
-  const { title, questions, loading, notFound, endedAt } = useRoom(roomId);
+  const [sending, setSending] = useState(false);
+  const { title, questions, loading, notFound, problem, authorId, endedAt } = useRoom(roomId);
 
   /* Envia a pergunta com o autor e a data do servidor */
   async function handleSendQuestion(event: FormEvent) {
     event.preventDefault();
     const content = newQuestion.trim();
-    if (!content || !user) return;
+    if (!content || !user || sending) return;
+    setSending(true);
+    setStatus({ kind: "", text: "" });
+    /* Sem internet, o SDK guarda a pergunta e envia depois: avisa para a pessoa não mandar duas vezes */
+    const slow = setTimeout(() => setStatus({ kind: "error", text: "Sem conexão. A pergunta será enviada quando a internet voltar." }), 8000);
     try {
       await database.ref(`rooms/${roomId}/questions`).push({
         content,
@@ -41,6 +47,9 @@ export function Room() {
       setStatus({ kind: "ok", text: "Pergunta enviada." });
     } catch {
       setStatus({ kind: "error", text: "Não foi possível enviar. Tente novamente." });
+    } finally {
+      clearTimeout(slow);
+      setSending(false);
     }
   }
 
@@ -50,7 +59,7 @@ export function Room() {
     const likes = database.ref(`rooms/${roomId}/questions/${questionId}/likes`);
     try {
       if (likeId) await likes.child(likeId).remove();
-      else await likes.push({ authorId: user.id });
+      else await likes.child(user.id).set({ authorId: user.id });
     } catch {
       setStatus({ kind: "error", text: "Não foi possível registrar a curtida." });
     }
@@ -63,7 +72,10 @@ export function Room() {
       <header>
         <div className="content">
           <img src={logoImg} alt="Letmeask" />
-          <RoomCode code={roomId} />
+          <div>
+            <RoomCode code={roomId} />
+            {user && user.id === authorId && <Link className="button outlined" to={`/admin/rooms/${roomId}`}>Administrar sala</Link>}
+          </div>
         </div>
       </header>
 
@@ -84,18 +96,19 @@ export function Room() {
                 <div className="user-info">
                   <img src={user.avatar} alt="" referrerPolicy="no-referrer" />
                   <span>{user.name}</span>
+                  <button type="button" className="link-button" onClick={() => signOut()}>Sair</button>
                 </div>
               ) : (
-                <span>Para enviar uma pergunta, <button type="button" className="link-button" onClick={() => signInWithGoogle().catch(() => setStatus({ kind: "error", text: "Login cancelado." }))}>faça seu login</button>.</span>
+                <span>Para enviar uma pergunta, <button type="button" className="link-button" onClick={() => signInWithGoogle().catch((e) => setStatus({ kind: "error", text: loginErrorMessage(e) }))}>faça seu login</button>.</span>
               )}
-              <Button type="submit" disabled={!user || !newQuestion.trim()}>Enviar pergunta</Button>
+              <Button type="submit" disabled={!user || !newQuestion.trim() || sending}>{sending ? "Enviando…" : "Enviar pergunta"}</Button>
             </div>
             <p className={`form-status ${status.kind}`} role={status.kind === "error" ? "alert" : "status"}>{status.text}</p>
           </form>
         )}
 
-        {loading && <p role="status">Carregando perguntas…</p>}
-        {!loading && questions.length === 0 && (
+        {problem ? <p className="form-status error" role="alert">{problem}</p> : loading && <p role="status">Carregando perguntas…</p>}
+        {!loading && !problem && questions.length === 0 && (
           <div className="empty-questions">
             <img src={emptyImg} alt="" />
             <h2>Nenhuma pergunta por aqui…</h2>

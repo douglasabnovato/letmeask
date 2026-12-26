@@ -25,7 +25,9 @@ body, input, button, textarea {
 .dialog-overlay { position: fixed; inset: 0; background: rgba(5, 2, 6, .8); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 10; }
 .dialog { background: #fff; border-radius: 8px; padding: 48px 40px; max-width: 480px; text-align: center; h2 { font-family: 'Poppins', sans-serif; margin-bottom: 12px; } p { color: #595965; } }
 .dialog-actions { display: flex; gap: 12px; justify-content: center; margin-top: 32px; }
+@media (max-width: 480px) { .dialog { padding: 32px 20px; } .dialog-actions { flex-wrap: wrap; .button { flex: 1 0 auto; padding: 0 20px; } } }
+a.button { text-decoration: none; }
 .button.danger { background: #b3261e; }
 @media (max-width: 720px) {
-  #page-auth { flex-direction: column; height: auto; aside { padding: 48px 24px; strong { font-size: 28px; } p { font-size: 18px; } } main { padding: 48px 24px; } }
+  #page-auth { flex-direction: column; aside { flex: none; padding: 32px 24px; img { max-width: 140px; } strong { font-size: 28px; } p { font-size: 18px; } } main { flex: none; padding: 32px 24px 48px; .create-room { margin-top: 32px; } h1.page-title { margin: 32px 0 24px; } } }
 }

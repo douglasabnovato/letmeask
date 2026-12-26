@@ -11,6 +11,12 @@ type AuthContextType = {
   signOut: () => Promise<void>;
 };
 
+/* Fechar a janela é escolha da pessoa; o resto (janela bloqueada, sem rede) é falha */
+export function loginErrorMessage(error: unknown): string {
+  const code = String((error as { code?: string } | null)?.code ?? "");
+  return /popup-closed-by-user|cancelled-popup-request/.test(code) ? "Login cancelado." : "Não foi possível entrar com o Google. Tente novamente.";
+}
+
 export const AuthContext = createContext({} as AuthContextType);
 
 /* Avatar local (SVG com iniciais) quando a conta não tem foto — sem enviar o nome a terceiros */
