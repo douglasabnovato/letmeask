@@ -4,7 +4,7 @@
 
 ```mermaid
 flowchart LR
-  A([Apresentador]) --> SPA[SPA React 18 + Vite - Firebase Hosting]
+  A([Apresentador]) --> SPA[SPA React 18 + Vite - GitHub Pages preparado]
   P([Participante]) --> SPA
   SPA -->|Google Sign-In| AUTH[Firebase Auth]
   SPA -->|tempo real| RTDB[(Realtime Database + database.rules.json)]
