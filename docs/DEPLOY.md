@@ -47,6 +47,7 @@ Ajustes que o build do Pages já tem:
 1. **Settings → Pages → Build and deployment → Source**: escolha **GitHub Actions**.
 2. **Actions → Pages → Run workflow** (branch `main`), ou espere o próximo merge na `main`.
 3. Os jobs `build` e `deploy` ficam verdes. O `deploy` mostra o endereço `https://douglasabnovato.github.io/letmeask/`.
+4. O endereço oficial é https://letmeask-aulas.web.app. Se o Pages passar a ser o oficial, troque o endereço no `readme.md` e no `og:url` e `og:image` do `index.html`, e ajuste o `src/__tests__/endereco.test.ts`, que exige o do Firebase.
 
 ### Etapa 4 · Conferir no ar
 
