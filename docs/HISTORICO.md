@@ -95,7 +95,7 @@ Detalhes em [docs/ANALISE.md](ANALISE.md), [docs/ARQUITETURA.md](ARQUITETURA.md)
 
 ## Estado e próximos passos (ciclo de 16/11/2026)
 
-Projeto de estudo (N1): 9 de 10 critérios aplicáveis atendidos. **Finalizado: não**. Em 21/12/2026, o critério 9 voltou a Parcial: 9 alertas abertos do Dependabot sem decisão (8 de produção e 1 de desenvolvimento; 2 críticos). Em 16/11/2026, com os alertas ligados (#24), havia 0 abertos. Seguem com o responsável: publicar (#12, #17) e o Firebase real (#14). A `main` está protegida desde 10/11/2026 (#13).
+Projeto de estudo (N1): 10 de 10 critérios aplicáveis atendidos. **Finalizado: sim**. O critério 9 ficou Parcial de 21/12/2026 até esta versão, cujo lock corrige os 9 alertas abertos do Dependabot. Em 16/11/2026, com os alertas ligados (#24), havia 0 abertos. Seguem com o responsável: publicar (#12, #17) e o Firebase real (#14). A `main` está protegida desde 10/11/2026 (#13).
 
 **O que foi feito**
 - Estado de estudo, avaliação e CI de verificação registrados (#2).
