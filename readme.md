@@ -20,6 +20,12 @@
 
 <br>
 
+<p align="center">
+  <img alt="Sala da demonstração no computador: o campo para perguntar e as perguntas de pessoas inventadas, com as curtidas" src="./docs/imagens/tela-computador-2026-12-26.png" width="620">
+  <img alt="A mesma sala no celular, com o código da sala e o botão Administrar sala em cima" src="./docs/imagens/tela-celular-2026-12-26.png" width="190">
+</p>
+<p align="center"><sub>Capturas de 26/12/2026, da versão deste README rodando no computador, em 1366 px e 375 px, na demonstração, com pessoas e perguntas inventadas.</sub></p>
+
 ## Estado
 
 Critérios, testes e medições: [docs/MVP.md](docs/MVP.md). O que falta: [issues abertas](https://github.com/douglasabnovato/letmeask/issues). Ciclos anteriores: [docs/HISTORICO.md](docs/HISTORICO.md). Documentação: [arquitetura](docs/ARQUITETURA.md), [plano de ação](docs/PLANO-DE-ACAO.md) e [publicação](docs/DEPLOY.md).
