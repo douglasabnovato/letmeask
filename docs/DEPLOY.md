@@ -65,7 +65,7 @@ Ajustes que o build do Pages já tem:
 1. O CI da `main` está verde nos jobs `raiz`, `regras` e `e2e`, no commit que vai ao ar.
 2. Escolha um horário sem sala aberta.
 3. Guarde o caminho de volta: no console do Firebase, em **Realtime Database → Regras**, copie o texto atual para um arquivo seu. Compare com o `database.rules.json` anterior da `main`. Se for muito diferente, pare: a versão nova do site não foi conferida com outras regras.
-4. O computador tem as 7 variáveis `VITE_FIREBASE_*` do projeto real. Sem elas, o site publicado mostra "Configuração pendente".
+4. O computador tem as 7 variáveis `VITE_FIREBASE_*` do projeto real. Sem elas, o site publicado mostra "Configuração pendente" e só a demonstração funciona.
 
 #### Publicar
 

@@ -28,3 +28,11 @@ body, input, button, textarea {
 @media (max-width: 480px) { .dialog { padding: 32px 20px; } .dialog-actions { flex-wrap: wrap; .button { flex: 1 0 auto; padding: 0 20px; } } }
 a.button { text-decoration: none; }
 .button.danger { background: #b3261e; }
+
+/* Demonstração: faixa no topo; a página ocupa o resto da altura */
+.demo-banner { background: #29292e; color: #fff; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 20px; padding: 10px 24px; font-size: 14px; line-height: 20px; }
+.demo-banner a, .demo-banner .link-button { color: #fff; font-size: 14px; font-weight: 500; padding: 4px 0; text-decoration: underline; }
+.demo-banner :focus-visible { outline-color: #fff; }
+#root:has(.demo-banner) { min-height: 100vh; display: flex; flex-direction: column; }
+#root:has(.demo-banner) #page-auth { flex: 1; min-height: 0; }
+.config-error h2 { font-size: 16px; margin-top: 32px; }

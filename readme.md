@@ -176,7 +176,9 @@ $ cp .env.example .env   # preencha com as chaves do seu projeto Firebase
 $ npm run dev            # http://localhost:5173
 ```
 
-No [Firebase](https://firebase.google.com/): crie o projeto, ative **Authentication > Google** e o **Realtime Database**.
+**Sem Firebase:** abra o endereço e clique em "Ver demonstração". As salas e perguntas ficam só no seu navegador, e nada pede login.
+
+Para salas de verdade, no [Firebase](https://firebase.google.com/): crie o projeto, ative **Authentication > Google** e o **Realtime Database**.
 
 | Comando | O que faz |
 |---|---|

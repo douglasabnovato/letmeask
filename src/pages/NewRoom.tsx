@@ -6,7 +6,8 @@ import illustrationImg from "../assets/images/illustration.svg";
 import logoImg from "../assets/images/logo.svg";
 
 import { Button } from "../components/Button";
-import { database, firebase } from "../services/firebase";
+import { firebase } from "../services/firebase";
+import { db } from "../services/data";
 import { useAuth } from "../hooks/useAuth";
 import { MAX_ROOM_TITLE_LENGTH } from "../domain/questions";
 
@@ -36,7 +37,7 @@ export function NewRoom() {
     setError("");
     const slow = setTimeout(() => setError("Sem conexão. A sala será criada quando a internet voltar."), 8000);
     try {
-      const ref = await database.ref("rooms").push({ title, authorId: user.id, createdAt: firebase.database.ServerValue.TIMESTAMP });
+      const ref = await db().ref("rooms").push({ title, authorId: user.id, createdAt: firebase.database.ServerValue.TIMESTAMP });
       navigate(`/admin/rooms/${ref.key}`);
     } catch {
       setError("Não foi possível criar a sala. Tente novamente.");

@@ -11,7 +11,8 @@ import { RoomCode } from "../components/RoomCode";
 import { useAuth } from "../hooks/useAuth";
 import { loginErrorMessage } from "../contexts/AuthContext";
 import { useRoom } from "../hooks/useRoom";
-import { database, firebase } from "../services/firebase";
+import { firebase } from "../services/firebase";
+import { db } from "../services/data";
 import { MAX_QUESTION_LENGTH, questionCountLabel } from "../domain/questions";
 import { NotFound } from "./NotFound";
 
@@ -35,7 +36,7 @@ export function Room() {
     /* Sem internet, o SDK guarda a pergunta e envia depois: avisa para a pessoa não mandar duas vezes */
     const slow = setTimeout(() => setStatus({ kind: "error", text: "Sem conexão. A pergunta será enviada quando a internet voltar." }), 8000);
     try {
-      await database.ref(`rooms/${roomId}/questions`).push({
+      await db().ref(`rooms/${roomId}/questions`).push({
         content,
         author: { name: user.name, avatar: user.avatar },
         authorId: user.id,
@@ -56,7 +57,7 @@ export function Room() {
   /* Curte ou remove a curtida do usuário */
   async function handleLikeQuestion(questionId: string, likeId: string | undefined) {
     if (!user) return;
-    const likes = database.ref(`rooms/${roomId}/questions/${questionId}/likes`);
+    const likes = db().ref(`rooms/${roomId}/questions/${questionId}/likes`);
     try {
       if (likeId) await likes.child(likeId).remove();
       else await likes.child(user.id).set({ authorId: user.id });

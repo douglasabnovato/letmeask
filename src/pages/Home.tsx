@@ -6,14 +6,15 @@ import illustrationImg from "../assets/images/illustration.svg";
 import logoImg from "../assets/images/logo.svg";
 import googleIconImg from "../assets/images/google-icon.svg";
 
-import { database } from "../services/firebase";
+import { db } from "../services/data";
+import { isDemo } from "../services/demo";
 import { Button } from "../components/Button";
 import { useAuth } from "../hooks/useAuth";
 import { loginErrorMessage } from "../contexts/AuthContext";
 
 import "../styles/auth.scss";
 
-export function Home() {
+export function Home({ onDemo }: { onDemo: () => void }) {
   const navigate = useNavigate();
   const { user, signInWithGoogle, signOut } = useAuth();
   const [roomCode, setRoomCode] = useState("");
@@ -43,7 +44,7 @@ export function Home() {
       return;
     }
     try {
-      const room = await database.ref(`rooms/${code}`).get();
+      const room = await db().ref(`rooms/${code}`).get();
       if (!room.exists()) {
         setError("Sala não encontrada.");
         return;
@@ -69,8 +70,8 @@ export function Home() {
         <div className="main-content">
           <h1 className="logo"><img src={logoImg} alt="Letmeask" /></h1>
           <button type="button" onClick={handleCreateRoom} className="create-room">
-            <img src={googleIconImg} alt="" />
-            Crie sua sala com o Google
+            {!isDemo() && <img src={googleIconImg} alt="" />}
+            {isDemo() ? "Crie uma sala de exemplo" : "Crie sua sala com o Google"}
           </button>
           {user && <p>Você entrou como {user.name}. <button type="button" className="link-button" onClick={() => signOut()}>Sair</button></p>}
           <div className="separator">ou entre em uma sala</div>
@@ -80,6 +81,7 @@ export function Home() {
             <Button type="submit">Entrar na sala</Button>
           </form>
           <p id="home-error" className="form-error" role="alert">{error}</p>
+          {!isDemo() && <button type="button" className="link-button" onClick={onDemo}>Ver demonstração sem login</button>}
         </div>
       </main>
     </div>

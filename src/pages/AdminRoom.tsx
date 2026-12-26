@@ -15,7 +15,9 @@ import { ConfirmDialog } from "../components/ConfirmDialog";
 import { useAuth } from "../hooks/useAuth";
 import { loginErrorMessage } from "../contexts/AuthContext";
 import { useRoom } from "../hooks/useRoom";
-import { database, firebase } from "../services/firebase";
+import { firebase } from "../services/firebase";
+import { db } from "../services/data";
+import { isDemo } from "../services/demo";
 import { questionCountLabel } from "../domain/questions";
 import { NotFound } from "./NotFound";
 
@@ -48,9 +50,9 @@ export function AdminRoom() {
     const current = pending;
     setPending(null);
     if (current?.kind === "end") {
-      if (await run(() => database.ref(`rooms/${roomId}`).update({ endedAt: firebase.database.ServerValue.TIMESTAMP }))) navigate("/");
+      if (await run(() => db().ref(`rooms/${roomId}`).update({ endedAt: firebase.database.ServerValue.TIMESTAMP }))) navigate("/");
     } else if (current?.kind === "delete") {
-      await run(() => database.ref(`rooms/${roomId}/questions/${current.questionId}`).remove());
+      await run(() => db().ref(`rooms/${roomId}/questions/${current.questionId}`).remove());
     }
   }
 
@@ -60,7 +62,7 @@ export function AdminRoom() {
       <main className="not-found">
         <img src={logoImg} alt="Letmeask" />
         <h1>Entre com a conta que criou a sala.</h1>
-        <Button onClick={() => { setError(""); signInWithGoogle().catch((e) => setError(loginErrorMessage(e))); }}>Entrar com o Google</Button>
+        <Button onClick={() => { setError(""); signInWithGoogle().catch((e) => setError(loginErrorMessage(e))); }}>{isDemo() ? "Entrar como Visitante" : "Entrar com o Google"}</Button>
         <p className="form-error" role="alert">{error}</p>
         <Link to={`/rooms/${roomId}`}>Ver a sala como participante</Link>
       </main>
@@ -103,10 +105,10 @@ export function AdminRoom() {
             <Question key={q.id} content={q.content} author={q.author} isAnswered={q.isAnswered} isHighlighted={q.isHighlighted}>
               {!q.isAnswered && (
                 <>
-                  <button type="button" aria-label="Marcar pergunta como respondida" onClick={() => run(() => database.ref(`rooms/${roomId}/questions/${q.id}`).update({ isAnswered: true }))}>
+                  <button type="button" aria-label="Marcar pergunta como respondida" onClick={() => run(() => db().ref(`rooms/${roomId}/questions/${q.id}`).update({ isAnswered: true }))}>
                     <img src={checkImg} alt="" />
                   </button>
-                  <button type="button" aria-label={q.isHighlighted ? "Remover destaque" : "Destacar pergunta"} aria-pressed={q.isHighlighted} onClick={() => run(() => database.ref(`rooms/${roomId}/questions/${q.id}`).update({ isHighlighted: !q.isHighlighted }))}>
+                  <button type="button" aria-label={q.isHighlighted ? "Remover destaque" : "Destacar pergunta"} aria-pressed={q.isHighlighted} onClick={() => run(() => db().ref(`rooms/${roomId}/questions/${q.id}`).update({ isHighlighted: !q.isHighlighted }))}>
                     <img src={answerImg} alt="" />
                   </button>
                 </>

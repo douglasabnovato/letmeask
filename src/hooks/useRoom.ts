@@ -1,6 +1,6 @@
 /* Assina a sala no Realtime Database e expõe título, perguntas ordenadas, autor e estado */
 import { useEffect, useState } from "react";
-import { database } from "../services/firebase";
+import { db } from "../services/data";
 import { useAuth } from "./useAuth";
 import { FirebaseQuestion, isRoomCode, parseQuestions, QuestionType, sortQuestions } from "../domain/questions";
 
@@ -23,6 +23,7 @@ export function useRoom(roomId: string | undefined) {
   const [state, setState] = useState<RoomState>({ loading: true, notFound: false, title: "", questions: [] });
 
   useEffect(() => {
+    const database = db();
     if (!database) return undefined;
     if (!isRoomCode(roomId)) {
       setState({ loading: false, notFound: true, title: "", questions: [] });
