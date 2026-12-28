@@ -1,7 +1,7 @@
 #page-auth {
   display: flex;
   align-items: stretch;
-  height: 100vh;
+  min-height: 100vh;
 
   aside {
     flex: 7;
@@ -55,7 +55,7 @@
       align-self: center;
     }
 
-    h2 {
+    h1.page-title {
       font-size: 24px;
       margin: 64px 0 24px;
       font-family: 'Poppins', sans-serif;
@@ -86,6 +86,10 @@
 
       a {
         color: #9c1aa8;
+      }
+
+      &.form-error {
+        color: #b3261e;
       }
     }
   }
@@ -138,6 +142,30 @@
       height: 1px;
       background: #a8a8b3;
       margin-left: 16px;
+    }
+  }
+}
+
+/* No celular a ilustração encolhe, para o botão aparecer sem rolar. Fica no fim deste arquivo: com a mesma força dos seletores acima, vale quem vem depois */
+@media (max-width: 720px) {
+  #page-auth {
+    flex-direction: column;
+
+    aside {
+      flex: none;
+      padding: 32px 24px;
+
+      img { max-width: 140px; }
+      strong { font-size: 28px; }
+      p { font-size: 18px; }
+    }
+
+    main {
+      flex: none;
+      padding: 32px 24px 48px;
+
+      .create-room { margin-top: 32px; }
+      h1.page-title { margin: 32px 0 24px; }
     }
   }
 }

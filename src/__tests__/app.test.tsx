@@ -18,6 +18,7 @@ vi.mock("../services/firebase", () => {
       get: async () => { if (offline) throw new Error("network"); return snapshot(rooms[id]); },
       on: (_e: string, cb: (s: unknown) => void) => { cb(snapshot(rooms[id])); return cb; },
       off: () => undefined,
+      update: async () => { if (offline) throw new Error("network"); },
       push: vi.fn(async (value: unknown) => { if (offline) throw new Error("network"); pushed.push({ path, value }); return { key: "nova" }; }),
     };
   };
@@ -61,6 +62,20 @@ describe("rotas", () => {
     render(<App />);
     expect(await screen.findByRole("heading", { name: "Sala Live React" })).toBeTruthy();
     expect(screen.getByText(/Seja a primeira pessoa/)).toBeTruthy();
+  });
+
+  it("link colado com ponto no fim mostra que a sala não existe, sem tela branca", async () => {
+    window.history.pushState({}, "", "/rooms/abc.");
+    render(<App />);
+    expect(await screen.findByText("Sala não encontrada.")).toBeTruthy();
+  });
+
+  it("autor fora do formato não derruba a sala", async () => {
+    rooms.r7 = { title: "Aula", authorId: "dono", questions: { q: { content: "Oi?", author: { name: { a: 1 } }, isAnswered: false, isHighlighted: false } } };
+    window.history.pushState({}, "", "/rooms/r7");
+    render(<App />);
+    expect(await screen.findByText("Oi?")).toBeTruthy();
+    expect(screen.getByText("Participante")).toBeTruthy();
   });
 
   it("sala inexistente mostra 404 próprio", async () => {
@@ -113,6 +128,25 @@ describe("falhas do Firebase", () => {
     await userEvent.click(screen.getByRole("button", { name: /Crie sua sala com o Google/ }));
     expect((await screen.findByRole("alert")).textContent).toBe("Não foi possível entrar com o Google. Tente novamente.");
     expect(window.location.pathname).toBe("/");
+  });
+
+  it("se encerrar falhar, o dono continua no painel e vê o erro", async () => {
+    currentUser = { uid: "dono", displayName: "Dona", photoURL: null };
+    rooms.r5 = { title: "Aula", authorId: "dono", questions: {} };
+    window.history.pushState({}, "", "/admin/rooms/r5");
+    render(<App />);
+    await userEvent.click(await screen.findByRole("button", { name: "Encerrar sala" }));
+    offline = true;
+    await userEvent.click(screen.getByRole("button", { name: "Sim, encerrar" }));
+    expect((await screen.findByRole("alert")).textContent).toBe("Operação não permitida ou sem conexão.");
+    expect(window.location.pathname).toBe("/admin/rooms/r5");
+  });
+
+  it("dono sem login vê como entrar, e não que a sala é de outra pessoa", async () => {
+    rooms.r6 = { title: "Aula", authorId: "dono", questions: {} };
+    window.history.pushState({}, "", "/admin/rooms/r6");
+    render(<App />);
+    expect(await screen.findByRole("button", { name: "Entrar com o Google" })).toBeTruthy();
   });
 
   it("pergunta que não chega ao banco mostra erro e mantém o texto", async () => {

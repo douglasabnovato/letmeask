@@ -34,6 +34,17 @@ describe("ConfirmDialog", () => {
     expect(document.activeElement).toBe(confirm);
   });
 
+  it("a tela atrás muda com o diálogo aberto e o foco fica onde estava", async () => {
+    const user = userEvent.setup();
+    const dialogo = () => <ConfirmDialog title="Encerrar sala" description="Deseja encerrar?" confirmLabel="Sim, encerrar" onConfirm={() => undefined} onCancel={() => undefined} />;
+    const { rerender } = render(dialogo());
+    await user.tab();
+    const confirm = screen.getByRole("button", { name: "Sim, encerrar" });
+    expect(document.activeElement).toBe(confirm);
+    rerender(dialogo());
+    expect(document.activeElement).toBe(confirm);
+  });
+
   it("Esc fecha e devolve o foco ao botão que abriu", async () => {
     const user = userEvent.setup();
     render(<Harness />);

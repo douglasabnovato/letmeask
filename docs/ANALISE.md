@@ -1,5 +1,7 @@
 # Análise — Letmeask
 
+> **Registro histórico, de 28/09/2026.** Descreve o projeto naquela data; o que mudou depois não está aqui. O estado de hoje está em [MVP.md](MVP.md).
+
 ## 1. Especificação
 
 Salas de perguntas e respostas ao vivo: quem apresenta cria a sala, o público entra com o código, envia e curte perguntas, e quem apresenta destaca, marca como respondida, remove e encerra.

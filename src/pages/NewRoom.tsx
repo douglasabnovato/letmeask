@@ -6,7 +6,8 @@ import illustrationImg from "../assets/images/illustration.svg";
 import logoImg from "../assets/images/logo.svg";
 
 import { Button } from "../components/Button";
-import { database, firebase } from "../services/firebase";
+import { firebase } from "../services/firebase";
+import { db } from "../services/data";
 import { useAuth } from "../hooks/useAuth";
 import { MAX_ROOM_TITLE_LENGTH } from "../domain/questions";
 
@@ -17,6 +18,7 @@ export function NewRoom() {
   const navigate = useNavigate();
   const [newRoom, setNewRoom] = useState("");
   const [error, setError] = useState("");
+  const [creating, setCreating] = useState(false);
 
   useEffect(() => {
     if (ready && !user) navigate("/");
@@ -30,12 +32,18 @@ export function NewRoom() {
       setError("Dê um nome para a sala.");
       return;
     }
-    if (!user) return;
+    if (!user || creating) return;
+    setCreating(true);
+    setError("");
+    const slow = setTimeout(() => setError("Sem conexão. A sala será criada quando a internet voltar."), 8000);
     try {
-      const ref = await database.ref("rooms").push({ title, authorId: user.id, createdAt: firebase.database.ServerValue.TIMESTAMP });
+      const ref = await db().ref("rooms").push({ title, authorId: user.id, createdAt: firebase.database.ServerValue.TIMESTAMP });
       navigate(`/admin/rooms/${ref.key}`);
     } catch {
       setError("Não foi possível criar a sala. Tente novamente.");
+      setCreating(false);
+    } finally {
+      clearTimeout(slow);
     }
   }
 
@@ -53,7 +61,7 @@ export function NewRoom() {
           <form onSubmit={handleCreateRoom} noValidate>
             <label htmlFor="room-name" className="sr-only">Nome da sala</label>
             <input id="room-name" type="text" maxLength={MAX_ROOM_TITLE_LENGTH} placeholder="Nome da sala" onChange={(e) => setNewRoom(e.target.value)} value={newRoom} aria-describedby="new-room-error" />
-            <Button type="submit">Criar sala</Button>
+            <Button type="submit" disabled={creating}>{creating ? "Criando…" : "Criar sala"}</Button>
           </form>
           <p id="new-room-error" className="form-error" role="alert">{error}</p>
           <p>Quer entrar em uma sala existente? <Link to="/">clique aqui</Link></p>
